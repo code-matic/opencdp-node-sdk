@@ -158,7 +158,7 @@ interface SendEmailRequestWithTemplate {
   body?: string;
   plaintext_body?: string;
   amp_body?: string;
-  reply_to?: string;
+  reply_to?: string[];
   bcc?: string;
   preheader?: string;
   language?: string;
@@ -208,7 +208,7 @@ interface SendEmailRequestWithoutTemplate {
   // Optional
   plaintext_body?: string;
   amp_body?: string;
-  reply_to?: string;
+  reply_to?: string[];
   bcc?: string;
   preheader?: string;
   message_data?: Record<string, any>;

@@ -380,7 +380,7 @@ describe('CDPClient', () => {
                 subject: 'Raw Email Test',
                 body: '<h1>This is a raw HTML email</h1>',
                 plaintext_body: 'This is a plain text email',
-                reply_to: 'support@aellacredit.com',
+                reply_to: ['support@aellacredit.com'],
                 preheader: 'Email preview text'
             });
 
@@ -395,7 +395,7 @@ describe('CDPClient', () => {
                     subject: 'Raw Email Test',
                     body: '<h1>This is a raw HTML email</h1>',
                     body_plain: 'This is a plain text email',
-                    reply_to: 'support@aellacredit.com',
+                    reply_to: ['support@aellacredit.com'],
                     preheader: 'Email preview text'
                 }
             ,
@@ -519,7 +519,7 @@ describe('CDPClient', () => {
             await expect(client.sendEmail(createEmailRequest({
                 to: 'test@example.com',
                 identifiers: { id: 'user-123' },
-                reply_to: 'invalid-email',
+                reply_to: ['invalid-email'],
                 transactional_message_id: 'TEST'
             }))).rejects.toThrow('Invalid email address format');
             expect(mockAxiosInstance.post).not.toHaveBeenCalled();

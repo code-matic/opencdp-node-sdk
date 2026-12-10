@@ -91,7 +91,7 @@ await client.sendEmail({
   to: 'user@example.com',
   identifiers: { email: 'user@example.com' },
   from: 'no-reply@example.com',
-  reply_to: 'support@example.com',
+  reply_to: ['support@example.com'],
   subject: 'Your Monthly Report',
   body: `
     <!DOCTYPE html>

@@ -81,7 +81,7 @@ export type SendEmailRequestOptionalOptions = Partial<{
     message_data: Record<string, any>;
     headers: Record<string, any>;
     preheader: string;
-    reply_to: string;
+    reply_to: string[];
     bcc: string[];
     cc: string[];
     plaintext_body: string;
