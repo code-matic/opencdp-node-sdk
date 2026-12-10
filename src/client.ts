@@ -117,8 +117,12 @@ function validateSendEmailRequest(request: SendEmailRequest): void {
     }
   }
 
-  if (message.reply_to) {
-    validateEmail(message.reply_to);
+  if (message.reply_to && message.reply_to.length > 0) {
+    if (Array.isArray(message.reply_to)) {
+      message.reply_to.forEach(email => validateEmail(email));
+    } else {
+      validateEmail(message.reply_to);
+    }
   }
 
   // Validate send_at if provided
