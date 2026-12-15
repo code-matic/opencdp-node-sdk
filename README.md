@@ -128,7 +128,7 @@ await client.sendEmail({
   subject: 'Raw Email Test',
   body: '<h1>This is a raw HTML email</h1>',
   body_plain: 'This is a plain text email',
-  reply_to: 'support@aellacredit.com'
+  reply_to: ['support@aellacredit.com']
 });
 ```
 

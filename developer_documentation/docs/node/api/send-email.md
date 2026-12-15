@@ -96,7 +96,7 @@ interface SendEmailRequestWithTemplate {
   subject?: string;           // Override template subject
   body?: string;              // Override template body
   plaintext_body?: string;    // Plain text version
-  reply_to?: string;
+  reply_to?: string[];
   bcc?: string;
   preheader?: string;
   language?: string;
@@ -124,7 +124,7 @@ interface SendEmailRequestWithoutTemplate {
   
   // Optional
   plaintext_body?: string;
-  reply_to?: string;
+  reply_to?: string[];
   bcc?: string;
   preheader?: string;
   message_data?: Record<string, any>;
@@ -170,7 +170,7 @@ await client.sendEmail({
   to: 'customer@example.com',
   identifiers: { email: 'customer@example.com' },
   from: 'orders@example.com',
-  reply_to: 'support@example.com',
+  reply_to: ['support@example.com'],
   subject: 'Order Confirmation #12345',
   body: `
     <html>
@@ -448,7 +448,7 @@ await client.sendEmail({
   to: 'user@example.com',
   identifiers: { id: 'user123' },
   from: 'no-reply@example.com',
-  reply_to: 'support@example.com',
+  reply_to: ['support@example.com'],
   subject: 'Welcome',
   body: '<p>Need help? Just reply to this email.</p>'
 });
